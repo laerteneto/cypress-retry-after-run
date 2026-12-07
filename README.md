@@ -1,7 +1,34 @@
 # cypress-retry-after-run
 A Cypress plugin that enables you to **retry only the failed tests** from a previous run.
 
-In standard Cypress retries, tests are retried immediately within the same execution. However, sometimes you want to run the entire suite first, capture failures, and then trigger a **separate execution** that only runs those specific failed tests (maybe to deploy a fresh new data from an environment or do something else before retrying the failed tests).
+Run your whole suite first, then trigger a **separate execution** that runs only the tests that failed — with the chance to fix up your environment in between.
+
+## Why `cypress-retry-after-run`?
+
+While Cypress provides built-in `retries`, they happen **immediately** inside the same test session. If a test fails due to temporary server degradation, database locks, or corrupted test state, an immediate retry will likely fail again.
+
+On the other hand, Cypress Cloud's **Re-run Optimization** solves this across CI jobs, but it requires a paid Business/Enterprise plan, Cypress v15.21+, and is triggered through your CI provider's "re-run job" button (and is still marked as experimental).
+
+**`cypress-retry-after-run` gives you decoupled, post-run retries completely free and self-hosted.** By persisting failed tests locally to a JSON file, it allows your CI/CD pipeline to clean up the environment, reset databases, or restart services *before* re-running only what failed.
+
+```bash
+# Run everything; if something fails, reset the environment and retry only the failures
+npx cypress run || (npm run db:reset && npx cypress-retry)
+```
+
+> **It complements native `retries` — it doesn't replace them.** Keep `retries` for quick, flaky blips inside a test, and use `cypress-retry` for failures caused by the environment, which need a reset before trying again.
+
+### Comparison
+
+| Feature | Native Cypress `retries` | Cypress Cloud | `cypress-retry-after-run` |
+| :--- | :--- | :--- | :--- |
+| **Cost** | Free (Open Source) | Paid (Business/Enterprise plan) | **Free (Open Source)** |
+| **Execution Timing** | Immediate (inline) | CI provider re-run of the job | **Decoupled CLI command (`cypress-retry`), whenever you want** |
+| **Environment Reset** | Limited (in-test hooks only) | Possible between jobs | **Full control before retry** |
+| **Infrastructure** | Local / Self-hosted | Requires Cypress Cloud | **100% Local / Self-hosted (Zero telemetry)** |
+| **Granularity** | Single `it()` block | Failed specs/tests via Cloud | **Only failed tests (title match via `@cypress/grep`)** |
+| **CLI flags** | — | — | **Pass-through to `cypress run` (`--browser`, `--env`, ...)** |
+| **Package managers** | — | — | **npm, yarn and pnpm auto-detected** |
 
 ### How it works
 1.  **Records Failures**: The plugin listens to your test run and saves a list of failed tests to a `.cypress-failures.json` file.
@@ -120,6 +147,9 @@ npm run retry
 # OR directly with npx/yarn
 npx cypress-retry
 yarn cypress-retry
+
+# Any extra flags are passed through to `cypress run`
+npx cypress-retry --browser chrome --env environment=staging
 ```
 
 ## More tools by the same author
