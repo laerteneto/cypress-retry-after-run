@@ -1,6 +1,6 @@
 {
   "name": "cypress-retry-after-run",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Cypress plugin to re-run only failed tests from the previous run using @cypress/grep",
   "main": "index.js",
   "types": "index.d.ts",
@@ -27,7 +27,7 @@
     "automation"
   ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/laerteneto/cypress-retry-after-run.git"
