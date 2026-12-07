@@ -121,3 +121,12 @@ npm run retry
 npx cypress-retry
 yarn cypress-retry
 ```
+
+## More tools by the same author
+
+- [cypress-locator-analyses](https://github.com/laerteneto/cypress-locator-analyses): grades Cypress selector fragility (A–F) and ranks the tests most likely to break
+- [playwright-locator-analyses](https://github.com/laerteneto/playwright-locator-analyses): grades Playwright locator fragility (A–F) and ranks the tests most likely to break
+- [create-cypress-skeleton](https://github.com/laerteneto/cypress-skeleton-project): start a production-ready Cypress suite with `npm create cypress-skeleton`
+- [create-playwright-skeleton](https://github.com/laerteneto/playwright-skeleton-project): start a production-ready Playwright suite with `npm create playwright-skeleton`
+
+See everything at [github.com/laerteneto](https://github.com/laerteneto) and [npmjs.com/~laerteneto](https://www.npmjs.com/~laerteneto).
