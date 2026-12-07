@@ -1,0 +1,31 @@
+name: Publish
+
+# Publishes the version in package.json to npm with trusted publishing (OpenID Connect): no npm token is stored,
+# and npm adds provenance to the version. Bump "version" on main, then run it from Actions > Publish > Run workflow.
+# Set up once on npmjs.com: the package's Settings > Trusted Publisher > GitHub Actions,
+# repository laerteneto/cypress-retry-after-run, workflow publish.yml.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish cypress-retry-after-run to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+
+      - name: Publish
+        run: npm publish --access public
